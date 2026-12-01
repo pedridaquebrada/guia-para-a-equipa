@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caixa de Ferramentas Intercultural</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Parisienne&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: um guia de RH para RH, caloroso mas rigoroso
+   IDEA um passaporte português: cada capítulo é um visto, cada boa prática um carimbo
+   PICTURE passaporte aberto com 8 carimbos de acolhimento que servem de navegação
+   COLOUR branco/papel rosado, bordeaux de passaporte, tinta de carimbo ultramarino, açafrão como acento
+   TYPE "Cormorant Garamond" expandido (títulos) + Source Sans 3 (texto)
+   LAYOUT faixa bordeaux com título por cima e passaporte por baixo; secções em bandas largas; empilha abaixo de 600px */
+:root{color-scheme:light;
+--bg:#f5f9fd;
+--ink:light-dark(#1a1d20,#eef0ee);
+--mut:light-dark(#5b6266,#a9b2b4);
+--bur:#e7eff8;
+--bur2:#dce7f3;
+--f1:light-dark(#b4473f,#e08a82);
+--f2:light-dark(#2e5a9a,#93b2e6);
+--f3:light-dark(#2e7058,#86c9ab);
+--f4:light-dark(#b98a22,#e2bc62);
+--onbur:#1a1d20;
+--blue:light-dark(#2e5a9a,#93b2e6);
+--sun:light-dark(#b98a22,#e2bc62);
+--ok:light-dark(#3d7a5c,#8cc7a6);
+--bad:light-dark(#a8483a,#e0998c);
+--paper:#eaf1f9;
+--card:#ffffff;
+--line:#d8e3ef}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:"Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:500}
+h2{font-size:clamp(34px,4vw,48px);font-weight:500;margin-bottom:12px}
+h3{font-size:23px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:19px;max-width:68ch;color:var(--mut)}
+.tint{background:var(--paper)}
+.burband{background:radial-gradient(ellipse 38% 60% at 8% 12%,rgba(224,138,130,.22),transparent 70%),radial-gradient(ellipse 34% 55% at 92% 8%,rgba(147,178,230,.5),transparent 70%),radial-gradient(ellipse 40% 50% at 85% 92%,rgba(134,201,171,.28),transparent 70%),radial-gradient(ellipse 36% 50% at 30% 100%,rgba(226,188,98,.25),transparent 70%),#eaf2fb;color:var(--ink)}
+.figs div:nth-child(1) b{color:var(--f1)}.figs div:nth-child(2) b{color:var(--f2)}.figs div:nth-child(3) b{color:var(--f3)}
+.hero h1,.burband h1{color:#1a1d20}
+.burband .lead,#jogo .lead{color:#4f565c}
+.burband a{color:var(--blue)}
+nav.top{position:sticky;top:0;z-index:20;background:rgba(245,249,253,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);color:var(--onbur)}
+nav.top .scroll{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px);scrollbar-width:none}
+nav.top a{flex:none;color:var(--onbur);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav.top a:hover,nav.top a:focus-visible{background:rgba(0,0,0,.06)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--blue);border:1px solid currentColor;border-radius:999px;padding:1px 10px;letter-spacing:.01em;margin-bottom:8px}
+.src{font-size:14px;color:var(--mut);margin-top:8px}
+ul.t{margin:0;padding-left:20px}ul.t li{margin-bottom:6px}
+button,.btn{font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:2px solid var(--f2);background:var(--f2);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* hero */
+.hero h1{max-width:20ch}
+.hero .lead{margin-top:14px}
+.figs{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:22px}
+@media(max-width:600px){.figs{gap:8px 20px}.figs div{flex:1 1 40%}.hero .lead{font-size:17px}}
+.figs b{display:block;font:600 clamp(28px,3.4vw,38px) "Cormorant Garamond",sans-serif;}
+.figs span{font-size:15px;color:#4f565c}
+.pp{margin-top:28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:18px;box-shadow:0 18px 40px -28px rgba(0,0,0,.25);overflow:hidden;position:relative}
+.pp:after{content:"";position:absolute;top:0;bottom:0;left:40.9%;width:2px;background:repeating-linear-gradient(var(--line) 0 8px,transparent 8px 14px)}
+.ppl{padding:24px;border-right:1px solid var(--line);background:linear-gradient(160deg,var(--paper),color-mix(in srgb,var(--paper),var(--bur) 6%))}
+.ppl .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}
+.ppl .row dt{color:var(--mut)}.ppl .row dd{margin:0;font-weight:600}
+.mrz{margin-top:16px;font:600 13px/1.4 ui-monospace,Menlo,monospace;color:var(--mut);overflow-wrap:anywhere}
+.photo{width:100px;height:124px;border-radius:6px;overflow:hidden;float:right;margin:0 0 10px 12px;border:1px solid var(--line);box-shadow:0 2px 0 var(--line)}
+.ppr{padding:18px 18px 14px}
+.ppr h3{font-size:17px;color:var(--mut);font-weight:600;}
+.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px}
+.stamp{display:block;text-decoration:none;transition:transform .25s}
+.stamp svg{width:100%;height:auto;display:block}
+.stamp:hover{transform:rotate(0deg) scale(1.06)!important}
+@media(max-width:760px){.pp{grid-template-columns:1fr}.pp:after{display:none}.ppl{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:420px){.stamps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* curva */
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.concepts{margin-top:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.concepts .card h3{font-size:19px}
+/* acolhimento */
+.dom{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+.dom .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.dom h4{margin:0 0 4px;font-size:14px;color:var(--blue);font-weight:700}
+.dom p,.dom li{font-size:16px}
+@media(max-width:900px){.dom .cols{grid-template-columns:1fr}}
+@media(max-width:600px){.dom{grid-template-columns:1fr}.dom>svg{width:90px}}
+/* casos */
+.case{border-left:3px solid var(--sun)}
+.case .copy{background:var(--paper);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:10px}
+.warn{border-left-color:var(--bad)}
+/* jogo */
+#jogo{background:var(--bur);color:var(--onbur)}
+.gwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:18px}
+.gpanel{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.gphase{font-weight:700;color:var(--blue);font-size:15px}
+.gtext{font-size:19px;margin:8px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:600;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px}
+.opt .k{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--bur);color:var(--onbur);font-weight:800}
+.opt:hover{border-color:var(--blue)}
+.opt.best{border-color:var(--ok);background:color-mix(in srgb,var(--card),var(--ok) 12%)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--card),var(--bad) 10%)}
+.fb{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:17px}
+.fb b{color:var(--blue)}
+.meters{display:grid;gap:14px}
+.meter label{display:flex;justify-content:space-between;font-weight:700;font-size:16px}
+.bar{height:16px;border-radius:999px;background:rgba(0,0,0,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:999px;transition:width .5s}
+.side{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.side p{font-size:15px;color:#4f565c}
+.trail{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.trail span{width:34px;height:34px;border-radius:50%;border:2px dashed rgba(0,0,0,.25);display:grid;place-items:center;font-size:13px;font-weight:800}
+.trail span.s2{background:var(--sun);border:0;color:#3a1a00}.trail span.s1{background:#cfc8b8;border:0;color:#3a1a00}.trail span.s0{background:#d98b7e;border:0;color:#2a0e09}
+.grow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+body.present>*:not(#jogo):not(script){display:none}
+body.present #jogo{min-height:100vh}
+body.present .gtext{font-size:clamp(22px,2.4vw,30px)}
+body.present .opt{font-size:clamp(18px,1.8vw,23px)}
+@media(max-width:820px){.gwrap{grid-template-columns:1fr}}
+/* mito */
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.mcard .q{font-weight:600}
+.mcard .row{display:flex;gap:8px;flex-wrap:wrap}
+.mcard .row button{flex:1;padding:8px 10px}
+.mcard .ans{font-size:15px;border-radius:10px;padding:10px;background:var(--paper)}
+.mcard .ans b.y{color:var(--ok)}.mcard .ans b.n{color:var(--bad)}
+/* ferramentas */
+.phase{margin-bottom:18px}
+.phase h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.phase h3 small{font:600 14px "Source Sans 3";color:var(--mut)}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px;cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--f3)}
+.ck.done span{color:var(--mut);text-decoration:line-through}
+.prog{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 18px}
+.prog i{display:block;height:100%;background:var(--f3);transition:width .4s}
+details.faq{border-bottom:1px solid var(--line);padding:4px 0}
+details.faq summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;gap:10px;min-height:44px;align-items:center}
+details.faq summary:before{content:"+";font:600 22px "Cormorant Garamond",Georgia,serif;color:var(--f2);width:20px;flex:none}
+details.faq[open] summary:before{content:"–"}
+details.faq .a{padding:0 0 14px 30px;font-size:16px}
+details.faq .a em{font-style:normal;font-weight:700;color:var(--blue)}
+.search{width:100%;font:16px "Source Sans 3";padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin-bottom:8px}
+.qz{display:grid;gap:10px}
+.qz .qq{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px dashed var(--line)}
+.qz .qq span{flex:1 1 240px}
+.yn{display:flex;gap:6px}.yn button{padding:6px 14px;min-height:40px}
+.yn button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.verdict{margin-top:14px;padding:14px;border-radius:12px;background:var(--paper);font-weight:600}
+/* team building */
+.tb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+.tb .min{font:600 26px "Cormorant Garamond",Georgia,serif;color:var(--bur);white-space:nowrap}
+:root[data-theme=dark] .tb .min{color:#cfae78}
+/* recursos */
+.res{display:flex;gap:14px;align-items:flex-start}
+.res .ic{flex:none;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:var(--f2);color:#fff;font:600 15px "Cormorant Garamond",Georgia,serif}
+.res .ic.v{background:var(--blue)}
+.res a{font-weight:700}
+.refs p{padding-left:2em;text-indent:-2em;font-size:15px;overflow-wrap:anywhere}
+footer{background:var(--bur2);color:var(--onbur)}
+footer p{color:#4f565c;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){body{font-size:16px}.gtext{font-size:17px}}
+.pick .pk{display:flex;gap:14px;align-items:flex-start;background:var(--card);box-shadow:0 1px 0 var(--line);color:var(--ink);border-radius:14px;padding:16px;text-decoration:none;border:2px solid transparent;transition:transform .2s}
+.pick .pk:hover,.pick .pk:focus-visible{border-color:var(--sun);transform:translateY(-2px)}
+.pick .pk b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--f2);color:#fff;display:grid;place-items:center;font:600 20px "Cormorant Garamond",Georgia,serif}
+.pick .pk span{font-size:15px;display:block}.pick .pk strong{display:block;font:600 19px "Cormorant Garamond",Georgia,serif;margin-bottom:4px}
+.pick .pk em{display:block;font-style:normal;font-weight:700;color:var(--blue);margin-top:6px;font-size:14px}
+.ribbon{height:10px;background:linear-gradient(90deg,var(--f1) 0 17%,var(--f4) 17% 23%,var(--f3) 23% 46%,#ffffff 46% 49%,var(--f2) 49% 72%,var(--f1) 72% 76%,var(--f3) 76% 80%,var(--f4) 80% 100%)}
+.c1{--fc:var(--f1)}.c2{--fc:var(--f2)}.c3{--fc:var(--f3)}.c4{--fc:var(--f4)}
+.grid>.card:nth-child(4n+1){--fc:var(--f1)}.grid>.card:nth-child(4n+2){--fc:var(--f2)}.grid>.card:nth-child(4n+3){--fc:var(--f3)}.grid>.card:nth-child(4n+4){--fc:var(--f4)}
+.card .tag{color:var(--fc,var(--blue))}
+.case{border-left:3px solid var(--fc,var(--sun))!important}
+.case.warn{border-left-color:var(--bad)!important}
+.pick .pk:nth-child(4n+1) b{background:var(--f1)}.pick .pk:nth-child(4n+2) b{background:var(--f2)}.pick .pk:nth-child(4n+3) b{background:var(--f3)}.pick .pk:nth-child(4n+4) b{background:var(--f4)}
+.meter:nth-child(1) .bar i{background:var(--f1)}.meter:nth-child(2) .bar i{background:var(--f2)}.meter:nth-child(3) .bar i{background:var(--f3)}
+.dom h4{color:var(--fc,var(--blue))}
+.tb:nth-child(4n+1) .min{color:var(--f1)!important}.tb:nth-child(4n+2) .min{color:var(--f2)!important}.tb:nth-child(4n+3) .min{color:var(--f3)!important}.tb:nth-child(4n+4) .min{color:var(--f4)!important}
+.res:nth-child(4n+1) .ic{background:var(--f1)}.res:nth-child(4n+2) .ic{background:var(--f2)}.res:nth-child(4n+3) .ic{background:var(--f3)}.res:nth-child(4n+4) .ic{background:var(--f4)}
+.opt .k{background:var(--f2);color:#fff}
+.deck>.mcard:nth-child(4n+1) .tag{color:var(--f1)}.deck>.mcard:nth-child(4n+2) .tag{color:var(--f2)}.deck>.mcard:nth-child(4n+3) .tag{color:var(--f3)}.deck>.mcard:nth-child(4n+4) .tag{color:var(--f4)}
+.cover{background:radial-gradient(ellipse 40% 50% at 6% 8%,rgba(224,138,130,.20),transparent 70%),radial-gradient(ellipse 40% 50% at 96% 12%,rgba(226,188,98,.22),transparent 70%),radial-gradient(ellipse 45% 50% at 50% 105%,rgba(134,201,171,.22),transparent 70%),radial-gradient(ellipse 60% 70% at 50% 40%,rgba(255,255,255,.5),transparent 75%),#cddff0;color:#21405f;text-align:center;padding:clamp(34px,6vw,76px) max(5vw,16px) clamp(30px,5vw,60px)}
+.cv-in{max-width:780px;margin:auto}
+.orn{width:220px;height:22px;display:block;margin:0 auto;color:#ffffff}
+.kicker{letter-spacing:.3em;text-transform:uppercase;font-size:13px;font-weight:600;margin:10px 0 0;color:#2a4a6b}
+.welcome{letter-spacing:.22em;text-transform:uppercase;font-size:15px;margin:22px 0 0;color:#21405f}
+.arches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,28px);max-width:540px;margin:20px auto 18px}
+.arch{margin:0;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;border:5px solid #fff;box-shadow:0 18px 30px -22px rgba(33,64,95,.6);background:#fff}
+.arch svg{width:100%;height:100%;display:block}
+.cover h1{font-weight:400;color:#1d3a57;line-height:1}
+.cover h1 .sc{display:block;font-family:Parisienne,"Snell Roundhand","Brush Script MT",cursive;font-size:clamp(58px,9vw,98px);letter-spacing:0}
+.cover h1 .it{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(32px,4.6vw,50px);margin-top:4px}
+.cover .sub{margin:14px auto 18px;max-width:46ch;font-size:17px;color:#2a4a6b}
+.cover .lead{margin-inline:auto;color:#2a4a6b}
+.cover .pick{text-align:left}
+@page{size:A4;margin:12mm 11mm}
+.ponly{display:none}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{scroll-behavior:auto}
+body{font-size:12.5pt;background:#fff}
+nav.top,#present,#restart,#ckreset,.grow button,.search{display:none!important}
+.band{padding-block:18px}
+.cover{break-after:page;min-height:250mm;display:flex;flex-direction:column;justify-content:center}
+.card,.dom,.case,.mcard,.res,.phase,.tb,.qq,details.faq,.gstep,.mrow,.pp,.fig{break-inside:avoid}
+h2{break-after:avoid}
+section{break-before:auto}
+#mito,#checklist,#teste,#faq-sec{break-before:page}
+.cover{min-height:0!important}
+#checklist .card,#teste .card,#faq-sec .card{break-inside:auto}
+.pick{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.pick .pk{padding:10px 12px}
+.cover .orn{margin-block:4px}
+#jogo .gwrap,#deck,#mscore{display:none!important}
+.ponly{display:block}
+.stamp{transform:none}
+}
+.gstep{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;background:#fff;color:var(--ink)}
+.gstep .gph{font-weight:700;color:var(--f2);font-size:14px;margin:0 0 4px}
+.gstep ol{margin:8px 0 0;padding-left:22px}.gstep li{margin-bottom:4px}
+.gstep li.best{font-weight:700;color:var(--f3)}
+.gstep .gfb{font-size:14px;color:var(--mut);margin:8px 0 0}
+.mrow{border-bottom:1px dashed var(--line);padding:10px 0}
+.mrow b{color:var(--f2)}
+</style>
+</head>
+<body>
+<header class="cover" id="inicio"><div class="cv-in" style="max-width:1240px"><svg class="orn" viewBox="0 0 240 24" aria-hidden="true"><path d="M8 12h86M146 12h86" stroke="currentColor" stroke-width="1"/><path d="M120 4c-6 8-6 8 0 16 6-8 6-8 0-16z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M112 12c-6-6-12-6-16 0 4 6 10 6 16 0zM128 12c6-6 12-6 16 0-4 6-10 6-16 0z" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="100" cy="12" r="1.6" fill="currentColor"/><circle cx="140" cy="12" r="1.6" fill="currentColor"/></svg><p class="kicker">Guia para a Equipa · 2026</p><h1 style="margin-top:18px"><span class="sc">Caixa de Ferramentas</span><span class="it">escolham a vossa para a apresentação</span></h1><svg class="orn" viewBox="0 0 240 24" aria-hidden="true"><path d="M8 12h86M146 12h86" stroke="currentColor" stroke-width="1"/><path d="M120 4c-6 8-6 8 0 16 6-8 6-8 0-16z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M112 12c-6-6-12-6-16 0 4 6 10 6 16 0zM128 12c6-6 12-6 16 0-4 6-10 6-16 0z" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="100" cy="12" r="1.6" fill="currentColor"/><circle cx="140" cy="12" r="1.6" fill="currentColor"/></svg><div style="max-width:700px;margin:16px auto 22px"><p class="lead">Cinco ferramentas independentes que complementam o guia “Guia para a Equipa”. Cada uma pode ser apresentada sozinha ou combinada com outra. Toque num cartão para a abrir.</p></div><div class="grid pick" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))" style="margin-top:22px">
+   <a class="pk" href="#jogo"><b>A</b><span><strong>Jogo: 90 dias com a Samira</strong>Simulação com 7 decisões e indicadores. A turma vota A, B ou C. Modo apresentação em ecrã inteiro.<em>10 a 15 min · ideal para a apresentação oral</em></span></a>
+   <a class="pk" href="#mito"><b>B</b><span><strong>Mito ou boa prática?</strong>Dez cartões rápidos com a resposta e a base teórica. Substitui o Genially previsto.<em>5 min · aquecimento ou fecho</em></span></a>
+   <a class="pk" href="#checklist"><b>C</b><span><strong>Checklist dos 90 dias</strong>Cinco fases, 22 tarefas, barra de progresso. Modelo 1 em formato digital.<em>Ferramenta de trabalho · apêndice</em></span></a>
+   <a class="pk" href="#teste"><b>D</b><span><strong>Teste da adaptação razoável</strong>Quatro perguntas de sim ou não que dão uma recomendação.<em>2 min · demonstração ao vivo</em></span></a>
+   <a class="pk" href="#faq-sec"><b>E</b><span><strong>FAQ de bolso</strong>13 perguntas com pesquisa, o que fazer e o erro a evitar.<em>Consulta · apêndice</em></span></a>
+   <a class="pk" href="index.html" target="_blank" rel="noopener"><b>↗</b><span><strong>Abrir o guia</strong>Fundamentos, 8 vistos de acolhimento, boas práticas, team building, recursos e vídeos.<em>Conteúdo principal</em></span></a>
+  </div>
+ </div></header>
+<div class="ribbon" aria-hidden="true"></div>
+<nav class="top" aria-label="Ferramentas"><div class="scroll">
+ <a href="#jogo">A. Jogo</a><a href="#mito">B. Mito ou boa prática</a><a href="#checklist">C. Checklist</a><a href="#teste">D. Adaptação razoável</a><a href="#faq-sec">E. FAQ</a><a href="index.html" target="_blank" rel="noopener">Guia ↗</a>
+</div></nav>
+<section class="band" id="jogo">
+ <div class="in">
+  <h2>A. Jogo: 90 dias com a Samira</h2>
+  <p class="lead">Simulação para a apresentação. A Samira, 34 anos, chega de Marrocos para a governação de quartos de um hotel no Porto, com o filho de 9 anos. Fala árabe e francês, algum inglês, pouco português. Em cada etapa, a turma vota A, B ou C e a equipa revela a consequência. Personagem fictícia: o objetivo é treinar decisões, não definir “como são” as pessoas de um país.</p>
+  <div class="grow"><button id="present" class="ghost" style="color:var(--onbur);border-color:rgba(0,0,0,.25)">Modo apresentação (ecrã inteiro)</button><button id="restart" class="ghost" style="color:var(--onbur);border-color:rgba(0,0,0,.25)">Recomeçar</button></div>
+  <div class="gwrap">
+   <div class="gpanel" id="gpanel" aria-live="polite"></div>
+   <aside class="side">
+    <div class="meters" id="meters"></div>
+    <p style="margin-top:16px">Etapas carimbadas (dourado: boa prática; bege: meia solução; vermelho: erro)</p>
+    <div class="trail" id="trail"></div>
+    <p style="margin-top:14px">Teclas: 1, 2, 3 para escolher; Enter para avançar; Esc sai do modo apresentação.</p>
+   </aside>
+  </div>
+  <div class="ponly" id="gprint"><p>Guião do jogo: para cada etapa, a resposta a verde é a boa prática.</p></div>
+ </div>
+</section>
+<section class="band" id="mito">
+ <div class="in">
+  <h2>B. Mito ou boa prática? Ronda rápida</h2>
+  <p class="lead">Dez afirmações para abrir ou fechar a apresentação. Cada cartão revela a resposta e a base teórica.</p>
+  <div class="grow" style="margin-bottom:14px"><span id="mscore" class="tag" style="font-size:16px">0 de 10 respondidas</span></div>
+  <div class="deck" id="deck"></div>
+  <div class="ponly" id="mprint"></div>
+ </div>
+</section>
+<section class="band tint" id="checklist"><div class="in"><h2>C. Checklist dos 90 dias</h2><p class="lead">A matriz de acolhimento do trabalho escrito (Modelo 1), pronta a usar por RH e chefias.</p><div style="max-width:820px;margin-top:16px"><div class="card">
+    <h3>Checklist dos 90 dias</h3>
+    <p class="src" style="margin-top:0">Fica guardada neste navegador. Exemplo já em curso: pré-acolhimento concluído.</p>
+    <div class="prog"><i id="progbar"></i></div>
+    <div id="check"></div>
+    <button class="ghost" id="ckreset">Limpar checklist</button>
+   </div></div></div></section>
+<section class="band" id="teste"><div class="in"><h2>D. Teste: é uma adaptação razoável?</h2><p class="lead">Baseado em Adam e Rea (2010): flexibilizar uma norma geral de forma necessária, proporcional e sem criar novas discriminações.</p><div style="max-width:820px;margin-top:16px"><div class="card">
+     <h3>Teste rápido: é uma adaptação razoável?</h3>
+     <p style="font-size:16px">Exemplo: pedido para mudar a pausa de almoço durante o Ramadão.</p>
+     <div class="qz" id="qz"></div>
+     <div class="verdict" id="verdict">Responda às quatro perguntas.</div>
+    </div></div></div></section>
+<section class="band tint" id="faq-sec"><div class="in"><h2>E. FAQ de bolso para RH e chefias</h2><p class="lead">O que fazer na prática, o erro a evitar e a base das aulas.</p><div style="max-width:900px;margin-top:16px"><div class="card">
+     <h3>FAQ de bolso</h3>
+     <input class="search" id="fsearch" type="search" placeholder="Procurar (ex.: Ramadão, buddy, habitação)" aria-label="Procurar nas perguntas">
+     <div id="faq"></div>
+    </div></div></div></section>
+<div class="ribbon" aria-hidden="true"></div>
+<footer class="band">
+ <div class="in">
+  <h3>Guia para a Equipa</h3>
+  <p>Trabalho de grupo de Cristina Rodrigues, Mónica e Gilmar. Unidade curricular Gestão Internacional e da Diversidade em RH, docente Ana Luísa Martinho. Mestrado em Gestão e Desenvolvimento de Recursos Humanos, Faculdade de Ciências Empresariais, Politécnico do Porto, 2026.</p>
+  <p>Os contactos e serviços indicados foram verificados em dezembro de 2026. Confirme sempre nos sites oficiais antes de os divulgar.</p>
+ </div>
+</footer>
+<script>
+
+{
+const $=s=>document.querySelector(s);
+addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- jogo ---------- */
+const G=[
+{f:'D-7, pré-acolhimento',t:'A Samira chega daqui a uma semana. Por email, conta que ainda não tem casa e que vai ficar num quarto partilhado que encontrou online.',o:[
+{t:'Responder que a habitação é vida privada e não compete à empresa.',e:[-15,-10,-15],s:0,f:'A estabilidade fora do trabalho condiciona a assiduidade e a retenção. Ignorá-la é deixar o risco crescer (Hurbon et al., 2025; caso EDIA).'},
+{t:'Oferecer alojamento temporário de chegada, com contrato separado, e enviar a lista do CLAIM e de associações locais.',e:[15,15,15],s:2,f:'Boa prática: “dar um projeto de vida às pessoas para virem e se fixarem”, como faz o Vale da Rosa com a casa de acolhimento, sem criar dependência.'},
+{t:'Adiantar-lhe dois meses de salário para a caução.',e:[5,0,-10],s:1,f:'Ajuda no imediato, mas cria uma dívida à empresa logo à partida. Melhor um apoio transparente e sem dependência.'}]},
+{f:'Dia 1, acolhimento',t:'Formação de segurança no posto: produtos químicos de limpeza e movimentação de carros de roupa.',o:[
+{t:'Entregar o manual de 20 páginas em português e pedir que assine a receção.',e:[-10,-10,-20],s:0,f:'Assinar não é compreender. A conformidade no papel não cumpre o dever de informação em segurança.'},
+{t:'Pictogramas, demonstração no posto, termos críticos traduzidos e uma colega buddy escolhida pela empatia.',e:[15,10,20],s:2,f:'Sinalética visual e chefias mediadoras são a resposta do Vale da Rosa à diversidade linguística. O buddy escolhe-se por empatia e inteligência cultural, não por nacionalidade.'},
+{t:'Adiar a formação até ela falar melhor português.',e:[-5,-5,-20],s:0,f:'Trabalhar sem formação de segurança expõe a pessoa ao risco. A língua adapta-se ao formato, a segurança não espera.'}]},
+{f:'Semana 1, ficha de alinhamento',t:'Na reunião com a chefia, a Samira pergunta, a medo, se durante o Ramadão pode fazer a pausa ao fim do dia em vez de ao almoço.',o:[
+{t:'Recusar: as regras de pausas são iguais para todos.',e:[-20,-15,-5],s:0,f:'É igualdade formal, não equidade. A flexibilização proporcional de uma regra geral é uma adaptação razoável (Adam &amp; Rea, 2010).'},
+{t:'Aceitar, confirmar que a escala e a segurança não ficam afetadas, explicar à equipa e registar o acordo.',e:[20,15,5],s:2,f:'Adaptação razoável: necessária, proporcional, transparente e disponível a quem esteja em situação idêntica. Usar o teste das quatro perguntas na caixa de ferramentas.'},
+{t:'Dar-lhe uma hora livre extra só a ela, sem dizer nada aos colegas.',e:[5,-5,0],s:1,f:'A intenção é boa, mas o segredo gera desconfiança e uma nova desigualdade. Transparência protege a pessoa e a equipa.'}]},
+{f:'Semana 3, reuniões de equipa',t:'Nas reuniões semanais a Samira nunca fala nem discorda. A chefia comenta que “não tem iniciativa”.',o:[
+{t:'Concluir que lhe falta iniciativa e registar isso.',e:[-15,-15,0],s:0,f:'Interpretar o silêncio como desinteresse alimenta a profecia autoconfirmatória (Gonçalves, 2021). Em muitas culturas discordar da chefia em público é falta de respeito.'},
+{t:'Enviar a agenda antes, aceitar contributos por escrito, fazer conversa individual e rodar a coordenação da reunião.',e:[15,20,5],s:2,f:'Canais alternativos de auscultação e rotação de quem conduz equilibram as vozes (Sundari et al., 2025).'},
+{t:'Perguntar-lhe diante de todos porque não diz nada.',e:[-10,-10,0],s:0,f:'Expor em público aumenta o desconforto. A conversa sobre estilos de participação faz-se a dois.'}]},
+{f:'Mês 1, check-in de 30 dias',t:'O filho ainda não está inscrito na escola. A Samira faltou duas manhãs para tratar de papéis e está preocupada com a avaliação.',o:[
+{t:'Marcar as faltas e lembrar as regras de assiduidade.',e:[-15,-15,-10],s:0,f:'A regra fica cumprida, mas a causa continua. É assim que começa o abandono precoce.'},
+{t:'Explicar a matrícula no agrupamento, encaminhar para o CLAIM e acordar troca de turnos para as próximas idas.',e:[20,15,10],s:2,f:'A integração familiar é fator crítico de fixação (casos EDIA e Vale da Rosa). A flexibilidade acordada evita faltas.'},
+{t:'Dizer-lhe para tratar de tudo ao fim de semana.',e:[-5,-5,0],s:1,f:'Escolas e serviços não abrem ao fim de semana. Parece uma solução, mas não resolve nada.'}]},
+{f:'Mês 2, convivência',t:'Um colega imita o sotaque da Samira e faz piadas sobre o lenço. Uma colega vem queixar-se ao RH.',o:[
+{t:'Desvalorizar: “é só uma brincadeira, ela habitua-se”.',e:[-20,-20,-10],s:0,f:'Comportamentos indesejados ligados à origem que criam um ambiente hostil podem configurar assédio discriminatório (Lei n.º 93/2017).'},
+{t:'Agir já: conversas individuais, mediação intercultural, lembrar o código de conduta e acompanhar.',e:[15,20,10],s:2,f:'Intervir cedo evita o clima tóxico. Mediação centrada no impacto e em regras comuns, sem julgamentos morais (Hurbon et al., 2025).'},
+{t:'Mudar a Samira para outra equipa para acabar com o problema.',e:[-10,-15,-5],s:0,f:'Mudar quem foi visada pune a vítima e ensina à equipa que o comportamento compensa.'}]},
+{f:'Meses 2-3, avaliação',t:'A chefia propõe nota baixa: “comunicação fraca”. A qualidade dos quartos da Samira é das melhores do piso.',o:[
+{t:'Aceitar a nota da chefia.',e:[-15,-15,-10],s:0,f:'Efeito de horn: uma dificuldade linguística a manchar todo o desempenho.'},
+{t:'Separar desempenho técnico de domínio da língua, usar indicadores objetivos e inscrevê-la em PLA no horário de trabalho.',e:[20,20,15],s:2,f:'Critérios explícitos reduzem o filtro cultural. A língua tem um plano próprio: curso PLA, níveis A1 a B2.'},
+{t:'Prolongar o período de experiência “para ver melhor”.',e:[-5,-10,-10],s:1,f:'Adia a decisão sem corrigir o enviesamento e aumenta a insegurança.'}]}];
+const MN=['Pertença','Confiança','Segurança e retenção'];
+let st={i:0,m:[50,50,50],pick:null,hist:[]};
+const saved=store.get('pp-jogo',null);if(saved&&saved.m)st=saved;
+window.claude?.hot?.snapshot?.(()=>st);
+const clamp=v=>Math.max(0,Math.min(100,v));
+function meters(){$('#meters').innerHTML=st.m.map((v,i)=>`<div class="meter"><label><span>${MN[i]}</span><span>${v}</span></label><div class="bar"><i style="width:${v}%"></i></div></div>`).join('');
+$('#trail').innerHTML=G.map((g,i)=>{const h=st.hist[i];return `<span class="${h===undefined?'':'s'+h}" title="${g.f}">${i+1}</span>`}).join('')}
+function render(){meters();const P=$('#gpanel');
+if(st.i>=G.length){const avg=Math.round(st.m.reduce((a,b)=>a+b,0)/3),best=st.hist.filter(x=>x===2).length;
+const msg=avg>=75?'A Samira fica. Passou do choque ao ajuste e é hoje buddy da próxima pessoa a chegar.':avg>=50?'A Samira ficou, mas a descida foi longa. Reveja as etapas a vermelho.':'A Samira saiu ao fim de três meses. O custo da rotatividade é maior do que o de qualquer adaptação.';
+P.innerHTML=`<p class="gphase">Dia 90, resultado</p><h3 style="font-size:28px">${msg}</h3><p class="gtext">Média dos indicadores: <b>${avg}</b>. Boas práticas escolhidas: <b>${best} de ${G.length}</b>.</p><p>Lição para levar: a integração é multidirecional. Em todas as etapas, a melhor resposta foi a organização ajustar-se um pouco, de forma transparente e registada.</p><button id="again">Jogar outra vez</button>`;
+$('#again').onclick=reset;store.set('pp-jogo',st);return}
+const g=G[st.i];
+P.innerHTML=`<p class="gphase">Etapa ${st.i+1} de ${G.length}: ${g.f}</p><p class="gtext">${g.t}</p><div class="opts">${g.o.map((o,j)=>{let cl='';if(st.pick!==null){cl=o.s===2?' best':(j===st.pick&&o.s===0?' bad':'')}return `<button class="opt${cl}" data-j="${j}" ${st.pick!==null?'aria-disabled="true"':''}><span class="k">${'ABC'[j]}</span><span>${o.t}</span></button>`}).join('')}</div>${st.pick!==null?`<div class="fb"><b>${g.o[st.pick].s===2?'Boa prática.':g.o[st.pick].s===1?'Meia solução.':'Atenção.'}</b> ${g.o[st.pick].f}${g.o[st.pick].s!==2?`<br><br><b>Melhor resposta:</b> ${g.o.find(o=>o.s===2).t}`:''}</div><div class="grow"><button id="next">${st.i===G.length-1?'Ver o dia 90':'Próxima etapa'}</button></div>`:''}`;
+P.querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.j));
+const n=$('#next');if(n)n.onclick=next;store.set('pp-jogo',st)}
+function choose(j){if(st.pick!==null||st.i>=G.length)return;const o=G[st.i].o[j];st.pick=j;st.m=st.m.map((v,k)=>clamp(v+o.e[k]));st.hist[st.i]=o.s;render()}
+function next(){if(st.pick===null)return;st.i++;st.pick=null;render();$('#gpanel').scrollIntoView({block:'nearest'})}
+function reset(){st={i:0,m:[50,50,50],pick:null,hist:[]};render()}
+$('#restart').onclick=reset;
+$('#present').onclick=async()=>{document.body.classList.toggle('present');const on=document.body.classList.contains('present');$('#present').textContent=on?'Sair do modo apresentação':'Modo apresentação (ecrã inteiro)';try{if(on&&document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else if(!on&&document.fullscreenElement)await document.exitFullscreen()}catch(e){}window.scrollTo(0,0)};
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;const inGame=document.body.classList.contains('present')||$('#jogo').getBoundingClientRect().top<innerHeight*.5&&$('#jogo').getBoundingClientRect().bottom>innerHeight*.3;
+if(e.key==='Escape'&&document.body.classList.contains('present')){$('#present').click();return}
+if(!inGame)return;if(['1','2','3'].includes(e.key))choose(+e.key-1);if(e.key==='Enter'&&st.pick!==null&&!e.target.matches('button'))next()});
+$('#gprint').innerHTML+=G.map((g,i)=>`<div class="gstep"><p class="gph">Etapa ${i+1}: ${g.f}</p><p style="margin:0">${g.t}</p><ol type="A">${g.o.map(o=>`<li class="${o.s===2?'best':''}">${o.t}</li>`).join('')}</ol><p class="gfb"><b>Porquê:</b> ${g.o.find(o=>o.s===2).f}</p></div>`).join('');
+render();
+/* ---------- mito ---------- */
+const M=[
+{s:'A melhor forma de gerir uma equipa diversa é aplicar exatamente as mesmas regras de horário e pausas a todos, sem exceções.',r:0,f:'Igualdade formal não é equidade. Ajustes durante o Ramadão ou pausas de culto são adaptações razoáveis (OIT, 2022; Adam &amp; Rea, 2010).'},
+{s:'Se um novo colaborador nunca discorda nas reuniões, é porque concorda.',r:0,f:'Em várias culturas confrontar a chefia em público é falta de respeito. Ler o silêncio como concordância alimenta a profecia autoconfirmatória.'},
+{s:'Emparelhar quem chega com um buddy do mesmo país é sempre a melhor estratégia.',r:0,f:'Dá conforto, mas pode criar um gueto. O buddy escolhe-se pela empatia e inteligência cultural (Livermore, 2015).'},
+{s:'Validar regras de segurança exige pictogramas e demonstração no posto, não só manuais escritos.',r:1,f:'Assinar não é compreender. Reforço visual e prático, como no Vale da Rosa.'},
+{s:'Apoiar a habitação ou a documentação é invadir a vida privada do trabalhador.',r:0,f:'A estabilidade extralaboral condiciona retenção, saúde e assiduidade. Parcerias locais são vitais (caso EDIA).'},
+{s:'Duas pessoas do mesmo país terão hábitos e valores praticamente idênticos.',r:0,f:'Efeito de homogeneidade do exogrupo (Cabecinhas, 2012). A identidade é plural e interseccional.'},
+{s:'Adaptar o fardamento para permitir vestuário religioso, cumprindo a segurança, é boa prática.',r:1,f:'Fardamento adaptado é uma adaptação razoável já usada na hotelaria.'},
+{s:'Um erro no primeiro mês prova que a pessoa não tem as qualificações para a função.',r:0,f:'Efeito de horn. Separar competência técnica da curva de aculturação.'},
+{s:'Comunicação inclusiva usa frases curtas, evita jargão e confirma a compreensão.',r:1,f:'Linguagem clara reduz o ruído em equipas multiculturais (Karna &amp; Knap-Stefaniuk, 2019).'},
+{s:'A inteligência cultural é inata: ou se tem ou não se tem.',r:0,f:'É treinável e mensurável em quatro dimensões (Livermore, 2015; Deardorff, 2006).'}];
+let mans=store.get('pp-mito',{});
+function rdeck(){$('#deck').innerHTML=M.map((m,i)=>{const a=mans[i];return `<div class="mcard"><span class="tag" style="align-self:flex-start">Cartão ${i+1}</span><p class="q">${m.s}</p>${a===undefined?`<div class="row"><button data-i="${i}" data-a="0">Mito</button><button class="ghost" data-i="${i}" data-a="1">Boa prática</button></div>`:`<div class="ans"><b class="${a===m.r?'y':'n'}">${a===m.r?'Certo':'Não'}: é ${m.r?'boa prática':'mito'}.</b> ${m.f}</div>`}</div>`}).join('');
+const n=Object.keys(mans).length,ok=Object.entries(mans).filter(([i,a])=>M[i].r===a).length;$('#mscore').textContent=n?`${n} de 10 respondidas, ${ok} certas`:'0 de 10 respondidas';
+$('#deck').querySelectorAll('button').forEach(b=>b.onclick=()=>{mans[b.dataset.i]=+b.dataset.a;store.set('pp-mito',mans);rdeck()})}
+rdeck();
+$('#mprint').innerHTML=M.map((m,i)=>`<div class="mrow"><p style="margin:0 0 4px"><b>${i+1}.</b> ${m.s}</p><p style="margin:0;font-size:14px"><b>${m.r?'Boa prática':'Mito'}.</b> ${m.f}</p></div>`).join('');
+/* ---------- checklist ---------- */
+const CK=[
+{p:'Pré-acolhimento (D-10 a D-1)',r:'RH e chefia',i:['Kit de boas-vindas bilingue enviado','Grafia e pronúncia do nome confirmadas','Necessidades de alojamento e documentação verificadas','Fardamento e EPI no tamanho e modelo certos','Buddy escolhido e preparado']},
+{p:'Dia 1',r:'RH e buddy',i:['Receção presencial e visita às instalações','Formação de segurança com pictogramas e demonstração','Contrato, horário e registo de ponto explicados, com verificação','Contactos úteis entregues (CLAIM, linha de apoio, SNS 24)']},
+{p:'Semana 1',r:'Chefia direta',i:['Ficha de alinhamento: estilo de feedback e autonomia','Adaptações razoáveis acordadas e registadas','NIF, NISS, conta bancária e número de utente encaminhados','Inscrição em curso PLA, se aplicável']},
+{p:'Mês 1',r:'RH e chefia',i:['Check-in de 30 dias com escuta ativa','Escola dos filhos e saúde verificadas','Sinais de isolamento na equipa avaliados','Compreensão de férias e segurança revista']},
+{p:'Meses 2-3',r:'Chefia e RH',i:['Check-in de 60 e 90 dias','Avaliação com critérios objetivos, sem filtro cultural','Plano de carreira e formação continuada','Convite para ser buddy da próxima pessoa']}];
+const total=CK.reduce((a,p)=>a+p.i.length,0);
+let ck=store.get('pp-ck',null)||Object.fromEntries(CK[0].i.map((_,j)=>['0-'+j,1]));
+function rck(){$('#check').innerHTML=CK.map((p,k)=>{const d=p.i.filter((_,j)=>ck[k+'-'+j]).length;return `<div class="phase"><h3>${p.p} <small>${d}/${p.i.length} · ${p.r}</small></h3>${p.i.map((t,j)=>{const id=k+'-'+j;return `<label class="ck${ck[id]?' done':''}"><input type="checkbox" id="ck-${id}" data-id="${id}" ${ck[id]?'checked':''}><span>${t}</span></label>`}).join('')}</div>`}).join('');
+const n=Object.values(ck).filter(Boolean).length;$('#progbar').style.width=(n/total*100)+'%';
+$('#check').querySelectorAll('input').forEach(c=>c.onchange=()=>{ck[c.dataset.id]=c.checked?1:0;store.set('pp-ck',ck);rck()})}
+$('#ckreset').onclick=()=>{ck={};store.set('pp-ck',ck);rck()};
+rck();
+/* ---------- teste adaptação ---------- */
+const QZ=['Responde a uma necessidade ligada a convicções, cultura ou condição da pessoa?','Mantém a segurança e a qualidade do serviço?','O esforço ou custo é proporcional para a organização?','É transparente e ficaria disponível a quem esteja em situação idêntica?'];
+let qa=[1,1,null,null];
+function rqz(){$('#qz').innerHTML=QZ.map((q,i)=>`<div class="qq"><span>${i+1}. ${q}</span><div class="yn"><button class="ghost${qa[i]===1?' on':''}" data-i="${i}" data-v="1" aria-pressed="${qa[i]===1}">Sim</button><button class="ghost${qa[i]===0?' on':''}" data-i="${i}" data-v="0" aria-pressed="${qa[i]===0}">Não</button></div></div>`).join('');
+$('#qz').querySelectorAll('button').forEach(b=>b.onclick=()=>{qa[+b.dataset.i]=+b.dataset.v;rqz()});
+const v=$('#verdict');if(qa.includes(null)){v.textContent='Faltam '+qa.filter(x=>x===null).length+' resposta(s).';return}
+if(qa.every(x=>x===1))v.innerHTML='Avançar: é uma adaptação razoável. Registe o acordo na ficha de alinhamento, informe a equipa e reveja no check-in de 30 dias.';
+else if(qa[1]===0)v.innerHTML='Ajustar: a segurança não se negoceia. Procure uma alternativa que proteja a pessoa e cumpra a necessidade (ex.: outro modelo de EPI, outra hora de pausa).';
+else v.innerHTML='Ajustar antes de decidir: reformule com a pessoa e a equipa (troca voluntária de turnos, rotação, solução partilhada) até as quatro respostas serem “sim”.'}
+rqz();
+/* ---------- FAQ ---------- */
+const FQ=[
+['Tratar toda a gente da mesma forma não é o mais justo?','Adote a equidade: avaliar necessidades e conceder adaptações razoáveis. <em>Erro a evitar:</em> cegueira cultural. (OIT, 2022; Adam &amp; Rea, 2010)'],
+['Como reagir quando alguém nunca discorda da chefia nas reuniões?','Crie canais alternativos: contributos por escrito, conversas individuais, coordenação rotativa. <em>Erro a evitar:</em> ler silêncio como concordância ou falta de iniciativa.'],
+['Já tivemos alguém desse país. Já sabemos como acolher?','Não. Cada pessoa é única: use a ficha de alinhamento. <em>Erro a evitar:</em> homogeneidade do exogrupo e estereótipos (Cabecinhas, 2012).'],
+['Basta assinar a receção dos manuais de segurança?','Não. Pictogramas, termos críticos traduzidos e demonstração no posto. <em>Erro a evitar:</em> confundir burocracia com prevenção.'],
+['Documentação, casa e saúde são assunto do RH?','Sim, como orientação e parceria: NIF, NISS, SNS, CLAIM, linha de apoio 808 257 257. <em>Erro a evitar:</em> “isso é vida privada”.'],
+['A empresa pode dar alojamento?','Pode e é boa prática na chegada, desde que transitório, com contrato separado do de trabalho, preço claro e condições dignas. <em>Erro a evitar:</em> camaratas e dependência, como nos casos denunciados em Odemira.'],
+['Como escolher um buddy sem criar favoritismos?','Escolha por empatia e inteligência cultural, prepare a pessoa e reconheça formalmente o papel. <em>Erro a evitar:</em> emparelhar só por nacionalidade.'],
+['Como evitar que a cultura da empresa seja a única “certa”?','Torne explícitas as regras implícitas e reveja-as com quem chega. “A diferença somos nós.” <em>Erro a evitar:</em> etnocentrismo organizacional (Bennett, 1993).'],
+['Como avaliar o período experimental de forma isenta?','Factos, comportamentos observáveis e critérios definidos à partida; língua com plano próprio. <em>Erro a evitar:</em> halo e horn.'],
+['Como simplificar a linguagem sem parecer condescendente?','Frases curtas, voz ativa, sem siglas; pergunte “que dúvidas ficaram?”. <em>Erro a evitar:</em> falar mais alto ou infantilizar.'],
+['Onde encontro um curso de português (PLA)?','IEFP, Centros Qualifica e escolas; níveis A1+A2 e B1+B2, gratuitos e certificados. Ajuda da AIMA: lingua.portuguesa@aima.gov.pt. Sempre que possível, em horário laboral.'],
+['E se houver discriminação ou piadas sobre a origem de alguém?','Agir já: ouvir, mediar, aplicar o código de conduta. A Lei n.º 93/2017 proíbe discriminação e assédio por origem racial e étnica, cor, nacionalidade, ascendência e território de origem; queixas à CICDR e, no trabalho, à ACT.'],
+['Há tensão instalada entre colegas. Por onde começo?','Mediação intercultural cedo, centrada nos impactos e em regras comuns, sem julgamentos morais. <em>Erro a evitar:</em> esperar que passe sozinho (Hurbon et al., 2025).']];
+function rfaq(q){q=(q||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');const f=FQ.filter(x=>!q||(x[0]+x[1]).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q));
+$('#faq').innerHTML=f.length?f.map(x=>`<details class="faq"><summary>${x[0]}</summary><div class="a">${x[1]}</div></details>`).join(''):'<p class="src">Nenhuma pergunta com esse termo. Experimente “buddy” ou “PLA”.</p>'}
+$('#fsearch').oninput=e=>rfaq(e.target.value);rfaq();
+}
+</script>
+</body>
+</html>
